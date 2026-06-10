@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  background: #06080c;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: #f0f3f8;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+:focus-visible {
+  outline: 2px solid #e8c268;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---- Fond HUD : halo doré + grille fine qui s'estompe ---- */
+.hud-bg {
+  background:
+    radial-gradient(ellipse 480px 320px at 50% -80px, rgba(232, 194, 104, 0.07), transparent 60%),
+    #06080c;
+  position: relative;
+}
+.hud-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 50%);
+  mask-image: linear-gradient(to bottom, black, transparent 50%);
+  z-index: 0;
+}
+
+/* ---- Halo sur les gros chiffres ---- */
+.glow-gold {
+  text-shadow: 0 0 28px rgba(232, 194, 104, 0.25);
+}
+
+/* ---- Coins de visée ---- */
+.corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: #e8c268;
+  border-style: solid;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.c-tl { top: 9px; left: 9px; border-width: 1px 0 0 1px; }
+.c-tr { top: 9px; right: 9px; border-width: 1px 1px 0 0; }
+.c-bl { bottom: 9px; left: 9px; border-width: 0 0 1px 1px; }
+.c-br { bottom: 9px; right: 9px; border-width: 0 1px 1px 0; }
+
+/* ---- Segment allumé ---- */
+.seg-on {
+  background: #e8c268;
+  box-shadow: 0 0 8px rgba(232, 194, 104, 0.5);
+}
+.seg-on.seg-coral {
+  background: #ff6b5e;
+  box-shadow: 0 0 8px rgba(255, 107, 94, 0.5);
+}
+.seg-on.seg-mint {
+  background: #4ade9d;
+  box-shadow: 0 0 8px rgba(74, 222, 157, 0.5);
+}
+
+/* ---- Perforation carte d'embarquement ---- */
+.perf {
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Position sur la route ---- */
+.route-pos {
+  box-shadow: 0 0 0 4px rgba(232, 194, 104, 0.18), 0 0 14px rgba(232, 194, 104, 0.8);
+}
+
+@keyframes rl-pulse {
+  0% { box-shadow: 0 0 0 4px rgba(232, 194, 104, 0.18), 0 0 14px rgba(232, 194, 104, 0.8); }
+  50% { box-shadow: 0 0 0 7px rgba(232, 194, 104, 0.08), 0 0 18px rgba(232, 194, 104, 0.9); }
+  100% { box-shadow: 0 0 0 4px rgba(232, 194, 104, 0.18), 0 0 14px rgba(232, 194, 104, 0.8); }
+}
+.route-pos {
+  animation: rl-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-pos { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---- Champ onboarding : soulignement ---- */
+.ob-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 0 10px;
+  color: #f0f3f8;
+  font-size: 17px;
+  width: 100%;
+  border-radius: 0;
+}
+.ob-input:focus {
+  outline: none;
+  border-bottom-color: #e8c268;
+}
+.ob-input::placeholder {
+  color: #4a5263;
+}
+.ob-input.ob-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  color: #e8c268;
+  font-weight: 600;
+}
+
+/* date input dark */
+input[type='date'] {
+  color-scheme: dark;
+}
